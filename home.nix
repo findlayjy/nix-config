@@ -77,6 +77,7 @@ in
     tldr
     comma                     # launch sandboxed nix programs
     discord
+    pdftk
     poppler-utils
     # libreoffice             # ships with Pop!_OS
     texliveFull
