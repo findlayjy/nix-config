@@ -204,7 +204,7 @@ in
     Type=Application
     Name=Emacs (Client)
     Icon=emacs
-    Exec=emacsclient -c -a "" %F
+    Exec=emacsclient --create-frame --alternate-editor= %F
     Terminal=false
     Categories=Development;TextEditor;
     MimeType=text/plain;
