@@ -100,7 +100,7 @@ in
     haskellPackages.hoogle
     haskell-language-server
     ## Doom emacs requirements
-    emacs-pgtk                 # native Wayland version
+    # emacs-pgtk                 # native Wayland version
     fd
     ripgrep
     pandoc                     # for markdown compiling
@@ -142,11 +142,11 @@ in
   #   enable = true;
   #   package = pkgs.emacs-pgtk;
   # };
-  # services.emacs = {
-  #   enable = true;
-  #   package = pkgs.emacs-pgtk;
-  #   defaultEditor = true;
-  # };
+  services.emacs = {
+    enable = true;
+    package = pkgs.emacs-pgtk;
+    defaultEditor = true;
+  };
 
   home.sessionVariables = {
     EDITOR = "emacsclient -t -a ''";
@@ -189,14 +189,14 @@ in
 
   # Starting the emacs daemon on login, rather than using a systemd service, which seems to cause problems with window styling.
   # TODO check this is still the case now we are properly importing home-manager session variables
-  xdg.configFile."autostart/emacs-daemon.desktop".text = ''
-    [Desktop Entry]
-    Type=Application
-    Name=Emacs daemon
-    Icon=emacs
-    Exec=emacs --daemon
-    NoDisplay=true
-  '';
+  # xdg.configFile."autostart/emacs-daemon.desktop".text = ''
+  #   [Desktop Entry]
+  #   Type=Application
+  #   Name=Emacs daemon
+  #   Icon=emacs
+  #   Exec=/home/jamief/.nix-profile/bin/emacs --daemon
+  #   NoDisplay=true
+  # '';
 
   # Adding a user desktop file that makes emacsclient clickable on the dock and keeps emacs windows under it
   xdg.dataFile."applications/emacs.desktop".text = ''
