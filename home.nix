@@ -100,7 +100,7 @@ in
     haskellPackages.hoogle
     haskell-language-server
     ## Doom emacs requirements
-    # emacs-pgtk                 # native Wayland version
+    emacs-pgtk                 # native Wayland version
     fd
     ripgrep
     pandoc                     # for markdown compiling
@@ -148,10 +148,10 @@ in
     defaultEditor = true;
   };
 
-  home.sessionVariables = {
-    EDITOR = "emacsclient -t -a ''";
-    VISUAL = "emacsclient -c -a ''";
-  };
+  # home.sessionVariables = {
+  #   EDITOR = "emacsclient -t -a ''";
+  #   VISUAL = "emacsclient -c -a ''";
+  # };
 
   # # Temporary desktop entry because of COSMIC bug not throwing away %F: https://github.com/pop-os/cosmic-launcher/issues/461
   # xdg.desktopEntries.emacsclient = {
