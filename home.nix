@@ -138,10 +138,10 @@ in
   };
 
   # Emacs
-  programs.emacs = {
-    enable = true;
-    package = pkgs.emacs-pgtk;
-  };
+  # programs.emacs = {
+  #   enable = true;
+  #   package = pkgs.emacs-pgtk;
+  # };
   # services.emacs = {
   #   enable = true;
   #   package = pkgs.emacs-pgtk;
