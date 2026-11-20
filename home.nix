@@ -138,20 +138,20 @@ in
   };
 
   # Emacs
-  # programs.emacs = {
-  #   enable = true;
-  #   package = pkgs.emacs-pgtk;
-  # };
-  services.emacs = {
+  programs.emacs = {
     enable = true;
     package = pkgs.emacs-pgtk;
-    defaultEditor = true;
   };
-
-  # home.sessionVariables = {
-  #   EDITOR = "emacsclient -t -a ''";
-  #   VISUAL = "emacsclient -c -a ''";
+  # services.emacs = {
+  #   enable = true;
+  #   package = pkgs.emacs-pgtk;
+  #   defaultEditor = true;
   # };
+
+  home.sessionVariables = {
+    EDITOR = "emacsclient -t -a ''";
+    VISUAL = "emacsclient -c -a ''";
+  };
 
   # # Temporary desktop entry because of COSMIC bug not throwing away %F: https://github.com/pop-os/cosmic-launcher/issues/461
   # xdg.desktopEntries.emacsclient = {
@@ -189,14 +189,14 @@ in
 
   # Starting the emacs daemon on login, rather than using a systemd service, which seems to cause problems with window styling.
   # TODO check this is still the case now we are properly importing home-manager session variables
-  # xdg.configFile."autostart/emacs-daemon.desktop".text = ''
-  #   [Desktop Entry]
-  #   Type=Application
-  #   Name=Emacs daemon
-  #   Icon=emacs
-  #   Exec=/home/jamief/.nix-profile/bin/emacs --daemon
-  #   NoDisplay=true
-  # '';
+  xdg.configFile."autostart/emacs-daemon.desktop".text = ''
+    [Desktop Entry]
+    Type=Application
+    Name=Emacs daemon
+    Icon=emacs
+    Exec=/home/jamief/.nix-profile/bin/emacs --daemon
+    NoDisplay=true
+  '';
 
   # Adding a user desktop file that makes emacsclient clickable on the dock and keeps emacs windows under it
   xdg.dataFile."applications/emacs.desktop".text = ''
