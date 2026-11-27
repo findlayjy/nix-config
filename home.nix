@@ -271,4 +271,12 @@ in
     blockquote[type="cite"], blockquote[type="cite"] * { color: inherit
     !important; background-color: transparent !important; } } '';
   };
+
+  # Use the GTK file picker to have access to my favourites
+  xdg.configFile."xdg-desktop-portal/cosmic-portals.conf".text = ''
+  [preferred]
+  default=cosmic
+  org.freedesktop.impl.portal.FileChooser=gtk
+  '';
+
 }
