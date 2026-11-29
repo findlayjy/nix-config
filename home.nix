@@ -1,12 +1,13 @@
-{ config, pkgs, lib, spicetify-nix, ... }:
+{ config, pkgs, lib, inputs, ... }:
 
 let
-  spicePkgs = spicetify-nix.legacyPackages.${pkgs.stdenv.system};
+  spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.system};
 in
 {
   imports = [
-	  spicetify-nix.homeManagerModules.default
+	  inputs.spicetify-nix.homeManagerModules.default
     ./modules/email-accounts.nix
+    ./modules/firefox.nix
   ];
 
   # Install Home Manager
@@ -217,9 +218,6 @@ in
     flake = "/home/jamief/nix-config/";
     clean.enable = true;
   };
-
-  # Firefox
-  programs.firefox.enable = true;
 
   # Install Dropbox and run the daemon
   # services.dropbox.enable = true;
