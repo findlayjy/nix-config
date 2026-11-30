@@ -137,6 +137,7 @@ in
       extensions.packages = with addons; [
         ublock-origin
         sponsorblock
+        dashlane
         # Add others by their NUR attribute name
       ];
 
