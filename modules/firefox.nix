@@ -23,7 +23,7 @@
 { pkgs, inputs, ... }:
 
 let
-  addons = inputs.firefox-addons.packages.${pkgs.stdenv.hostPlatform.system};
+  addons = pkgs.callPackage "${inputs.firefox-addons}/pkgs/firefox-addons" { };
 in
 {
   programs.firefox = {
