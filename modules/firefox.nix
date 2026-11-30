@@ -23,7 +23,7 @@
 { pkgs, inputs, ... }:
 
 let
-  addons = pkgs.callPackage "${inputs.firefox-addons}" { };
+  addons = (pkgs.extend inputs.firefox-addons.overlays.default).firefox-addons;
 in
 {
   programs.firefox = {
