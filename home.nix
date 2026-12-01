@@ -80,7 +80,7 @@ in
     discord
     pdftk
     poppler-utils
-    xjournalpp
+    xournalpp
     # libreoffice             # ships with Pop!_OS
     texliveFull
     fastfetch
