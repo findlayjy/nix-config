@@ -10,6 +10,9 @@ in
     ./modules/firefox.nix
   ];
 
+  # Pin nixpkgs# to my version of nixpkgs so that e.g. nix run nixpkgs#SomeTool gives me the version I would get
+  nix.registry.nixpkgs.flake = inputs.nixpkgs;
+
   # Install Home Manager
   programs.home-manager.enable = true;
 
