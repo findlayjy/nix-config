@@ -99,6 +99,7 @@ in
     python3Packages.isort
     python3Packages.pytest
     pipenv
+    uv                       # Python tool to create local environments etc.
     ## Haskell
     haskellPackages.ghc
     haskellPackages.cabal-install
