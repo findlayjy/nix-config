@@ -99,7 +99,6 @@ in
     python3Packages.isort
     python3Packages.pytest
     pipenv
-    uv                       # Python tool to create local environments etc.
     ## Haskell
     haskellPackages.ghc
     haskellPackages.cabal-install
@@ -226,6 +225,14 @@ in
 
   # Install Dropbox and run the daemon
   # services.dropbox.enable = true;
+
+  # Python environment/package management
+  programs.uv = {
+    enable = true;
+    settings = {
+      python-preference = "only-managed";
+    };
+  };
 
   # Install and prettify Spotify
   programs.spicetify = {
